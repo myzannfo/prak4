@@ -1,0 +1,23 @@
+?start: config
+
+config: (const_def | dict)*
+
+const_def: "var" NAME ":=" value
+
+dict: "dict(" (pair ("," pair)*)? ")"
+
+pair: NAME "=" value
+
+?value: NUMBER -> number
+      | dict
+      | const_ref
+
+const_ref: "${" NAME "}"
+
+NAME: /[A-Z]+/
+NUMBER: /[+-]?([1-9][0-9]*|0)/
+
+COMMENT: "::" /[^\n]*/
+
+%ignore COMMENT
+%ignore /[ \t\r\n\f]+/
